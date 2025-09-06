@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rockets & Meteors</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: black;
+      color: white;
+    }
+
+    canvas {
+      display: block;
+      margin: 20px auto;
+      background: url('https://scx2.b-cdn.net/gfx/news/hires/2015/howaregalaxi.jpg') center center no-repeat;
+      background-size: cover;
+      border: 2px solid white;
+    }
+
+    /* Main content (hidden until you win the game) */
+    #main-content {
+      display: none;
+      padding: 40px;
+      text-align: center;
+      background-image: url('bkg.jpg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    hr {
+      border: none;
+      height: 20px;
+    }
+
+    hr.blue {
+      background-color: blue;
+    }
+
+    hr.lightblue {
+      background-color: lightblue;
+    }
+
+    /* Layout for buttons + messages */
+    .content-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .buttons {
+      flex: 0 0 200px;
+      text-align: left;
+    }
+
+    .messages {
+      flex: 0 0 600px;
+      text-align: left;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: cyan;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: block;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: deepskyblue;
+    }
+
+    .hiddenParagraph {
+      display: none;
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: white;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Game Section -->
+  <h1>🌠 Rockets & Meteors 🌠</h1>
+  <p>Use arrow keys or swipe to move. Avoid meteors!</p>
+  <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+  <!-- Main Content: Your Monthsary Letters -->
+  <div id="main-content">
+    <hr class="blue">
+    <hr class="lightblue">
+
+    <center>
+      <h1 style="color: cyan;">My Letters❤️</h1>
+      <h2><i>Only for chad!</i></h2>
+
+      <hr class="lightblue">
+      <hr class="blue">
+    </center>
+
+    <div class="content-wrapper">
+      <!-- Buttons -->
+      <div class="buttons">
+        <button onclick="toggleParagraph('msg1')">Click this now!</button>
+        <button onclick="toggleParagraph('msg2')">Click me when you miss me</button>
+        <button onclick="toggleParagraph('msg3')">Click me whenever you're sad</button>
+        <button onclick="toggleParagraph('msg4')">Click me kapag nag-away tayo</button>
+        <button onclick="toggleParagraph('msg5')">Click me If you are having a hard time</button>
+        <button onclick="toggleParagraph('msg6')">Click me if I'm mad at you</button>
+        <button onclick="toggleParagraph('msg7')">Click me if you don't want me</button>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages">
+        <p id="msg1" class="hiddenParagraph">
+          Congratulations sa pag-tapos ng game ko! <br>
+          Happy 5th Monthsary, love! ❤️ <br>
+          I love you so much. <br>
+          Date tayo pag di na busy. <br>
+          And sana di mo pag-sawaan ugali ko 🥹.
+        </p>
+
+        <p id="msg2" class="hiddenParagraph">
+          Miss mo ba ko? <br>
+          Okay lang yan kasi ikaw lang naman lagi nasa isip ko. <br>
+          And I miss you too baby.
+        </p>
+
+        <p id="msg3" class="hiddenParagraph">
+          Hi baby! <br>
+          I don't know why ka malungkot pero just know na whatever you feel palagi siyang valid. <br>
+          And if you need comfort just know na I love you so much. <br>
+          Kaya palagi kitang bibigyan ng time even when you feel like wala ako nun.
+        </p>
+
+        <p id="msg4" class="hiddenParagraph">
+          Ay bad ka, bat tayo nag-away! (eme 😅) <br>
+          Pero paki alala, magka-away man tayo o hindi, I will still love you<br>
+          no matter what the circumstances are. <br>
+          And if ikaw yung galit sakin, wag mo ko i-ignore please. <br>
+          Ang sakit kasi sa puso i swear.
+        </p>
+
+        <p id="msg5" class="hiddenParagraph">
+          You make my heart smile every day. <br>
+          Kaya sana if you have any sort of hardships sabihin mo lang sakin. <br>
+          Kasi nga I love you eh. <br>
+          And I'll try to help you in the best possible way na kaya ko gawin.
+        </p>
+
+        <p id="msg6" class="hiddenParagraph">
+          Hi! <br>
+          Even though I'm mad at you, it does not mean na hindi kita love. <br>
+          Kasi never mawawala sakin yon, trust me. 😘
+        </p>
+
+        <p id="msg7" class="hiddenParagraph">
+          Hoy bakit mo ini-click toh 😭 <br>
+          Pero kiddings aside, if ever man na pumunta ka sa point na feeling mo hindi mo na ko kaya i-handle <br>
+          Or mawala bigla feelings mo sakin, sabihin mo kagad pls. <br>
+          Kasi even though I love you, mas gugustuhin ko na makita ka na<br>
+          masaya kesa pilitin ka sa ayaw mo. <br>
+          Although... baka mapatay muna kita bago mangyari yon ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Game Logic
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const playerImg = new Image();
+    playerImg.src = "https://rosepng.com/wp-content/uploads/2024/07/s11728_rocket_ship_clipart_isolated_on_white_background_3f0a3076-decb-481d-a47c-61fcc809ae45_1-photoroom.png";
+
+    const player = { x: canvas.width / 2 - 16, y: canvas.height - 60, width: 64, height: 64, speed: 5 };
+    const meteors = [];
+    let gameRunning = true;
+    let gameStartTime = Date.now();
+    const gameDuration = 30000; // 25 seconds
+
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      if (e.key === "ArrowLeft") keys.left = true;
+      if (e.key === "ArrowRight") keys.right = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === "ArrowLeft") keys.left = false;
+      if (e.key === "ArrowRight") keys.right = false;
+    });
+
+    function spawnMeteor() {
+      const meteorWidth = 30 + Math.random() * 60;
+      const meteorHeight = 30 + Math.random() * 60;
+      meteors.push({
+        x: Math.random() * (canvas.width - meteorWidth),
+        y: -meteorHeight,
+        width: meteorWidth,
+        height: meteorHeight,
+        speed: 3 + Math.random() * 6,
+        color: getRandomColor()
+      });
+    }
+
+    function getRandomColor() {
+      return '#' + Math.floor(Math.random() * 16777215).toString(16);
+    }
+
+    function drawPlayer() {
+      ctx.drawImage(playerImg, player.x, player.y, player.width, player.height);
+    }
+
+    function drawMeteors() {
+      for (const m of meteors) {
+        ctx.fillStyle = m.color;
+        ctx.fillRect(m.x, m.y, m.width, m.height);
+      }
+    }
+
+    function update() {
+      if (!gameRunning) return;
+
+      if (keys.left && player.x > 0) player.x -= player.speed;
+      if (keys.right && player.x + player.width < canvas.width) player.x += player.speed;
+
+      for (const m of meteors) m.y += m.speed;
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        if (meteors[i].y > canvas.height) meteors.splice(i, 1);
+      }
+
+      for (const m of meteors) {
+        if (player.x < m.x + m.width && player.x + player.width > m.x && player.y < m.y + m.height && player.y + player.height > m.y) {
+          endGame(false);
+          return;
+        }
+      }
+
+      if (Date.now() - gameStartTime >= gameDuration) {
+        endGame(true);
+        return;
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawPlayer();
+      drawMeteors();
+    }
+
+    function gameLoop() {
+      update();
+      draw();
+      if (gameRunning) requestAnimationFrame(gameLoop);
+    }
+
+    function endGame(success) {
+      gameRunning = false;
+      canvas.style.display = 'none';
+      document.querySelector('h1').style.display = 'none';
+      document.querySelector('h2').style.display = 'none';
+      document.querySelector('p').style.display = 'none';
+
+      if (success) {
+        document.getElementById('main-content').style.display = 'block';
+      } else {
+        alert("💥 You were hit! Reload to try again.");
+        location.reload();
+      }
+    }
+
+    setInterval(() => {
+      if (gameRunning && Math.random() < 0.15) spawnMeteor();
+    }, 300);
+
+    gameLoop();
+
+    // Toggle Paragraphs
+    function toggleParagraph(id) {
+      const paragraph = document.getElementById(id);
+      paragraph.style.display = (paragraph.style.display === "block") ? "none" : "block";
+    }
+  </script>
+</body>
+</html>
